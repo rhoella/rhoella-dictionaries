@@ -1,0 +1,25 @@
+# Publishes the current package version to PyPI via Trusted Publishing
+# (OIDC; a pending publisher works for a project never pushed before).
+# Wheels only — the force-include layout cannot re-pack an sdist.
+name: release-pypi
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: pypi
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --upgrade build
+      - run: python -m build --wheel
+        working-directory: python
+      - run: python -m pip install --upgrade twine
+      - run: python -m twine upload --verbose python/dist/*

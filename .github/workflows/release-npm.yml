@@ -1,0 +1,29 @@
+# Publishes the current package version to npm via Trusted Publishing
+# (OIDC; npm 11.5.1+ auto-detects Actions OIDC). The npm package
+# registers this repo, workflow filename and environment.
+name: release-npm
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: npm
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          registry-url: "https://registry.npmjs.org/"
+      - name: Build the npm package from the sealed data
+        run: |
+          mkdir -p npm-build
+          cp package.npm.json npm-build/package.json
+          cp -r data npm-build/data
+          cp README.md npm-build/
+      - run: npm publish --provenance
+        working-directory: npm-build

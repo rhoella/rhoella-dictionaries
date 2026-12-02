@@ -1,0 +1,19 @@
+# Publishes the current crate version to crates.io. The crates.io
+# deploy trusts the workflow by name (the registry's trusted-publishing
+# configuration for rhoella-dictionaries).
+name: release-crates
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo publish --listed
+        working-directory: rust
