@@ -13,7 +13,7 @@ description = "rhoella-dictionaries — the sealed dictionaries data package for
 license = "BSD-2-Clause"
 repository = "https://github.com/rhoella/rhoella-dictionaries"
 homepage = "https://www.rhoella.org"
-exclude = [".github/**", "python/**", "tools/**", "*.gem", "*.gemspec", "Gemfile", "package.npm.json"]
+exclude = [".github/**", "python/**", "tools/**", "target/**", "rust/target/**", "*.gem", "*.gemspec", "Gemfile", "package.npm.json", "rhoella-dictionaries-*.gem"]
 
 [dependencies]
 serde_json = "1"
