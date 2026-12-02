@@ -1,0 +1,32 @@
+# The fleet's rubygems TP pattern (metanorma/ci rubygems-release.yml
+# reusable, OIDC Trusted Publishing as the only publish path). NOTE:
+# the FIRST rubygems publish of rhoella-dictionaries needs a Trusted
+# Publisher registered on rubygems.org for rhoella/rhoella-dictionaries
+# (the pending-publisher form works for a gem never pushed before).
+name: release
+
+on:
+  workflow_dispatch:
+    inputs:
+      next_version:
+        description: "The next version: x.y.z, or skip to publish the current version.rb"
+        required: true
+  repository_dispatch:
+    types: [ do-release ]
+  pull_request:
+    types:
+      - closed
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  release:
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && github.event.pull_request.merged == true && startsWith(github.event.pull_request.head.ref, 'release/v') && github.event.pull_request.base.ref == 'main')
+    uses: metanorma/ci/.github/workflows/rubygems-release.yml@main
+    with:
+      next_version: ${{ github.event.inputs.next_version }}
+      release_notes: manual
+    secrets:
+      pat_token: ${{ secrets.METANORMA_CI_PAT_TOKEN }}

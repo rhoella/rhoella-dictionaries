@@ -1,0 +1,32 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths-ignore:
+      - "*.md"
+      - ".github/workflows/*.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "4.0"
+      - name: The seal verifies, and the interpreter resolves through the gem path
+        run: |
+          ruby tools/verify.rb
+          gem build rhoella-dictionaries.gemspec
+          gem install rhoella-dictionaries-*.gem
+          ruby -rrhoella/dictionaries -e '
+            path = Rhoella::Dictionaries::PATH
+            raise "no base.yml under PATH" unless File.exist?(File.join(path, "base.yml"))
+            raise "no authorities" unless Dir.exist?(File.join(path, "authorities"))
+            puts "gem path resolves: #{path}"
+          '

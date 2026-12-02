@@ -1,0 +1,42 @@
+{
+  "package": "rhoella-dictionaries",
+  "schema": 1,
+  "artifacts": {
+    "profiles/authorities/iso-2533.yml": {
+      "sha256": "8d54978d45d598c495a55250b6aca258e8b332c76fbdf0de7d1761708968c8a5",
+      "bytes": 470
+    },
+    "profiles/authorities/iso-80000-1.yml": {
+      "sha256": "0c62e5d015271044f3f375c21ca959440f307fad624dee2f3f113da3a0cc0a29",
+      "bytes": 507
+    },
+    "profiles/authorities/itu.yml": {
+      "sha256": "50c2344f6c0d2db14577c97125ffeab8d0ac315b3e22a9a6b900a77cbb2e67b6",
+      "bytes": 370
+    },
+    "profiles/authorities/lab.yml": {
+      "sha256": "c8d5bfadaa1000c025a69071c352c7533193ce674e258fe6cba6348574fd8110",
+      "bytes": 1515
+    },
+    "profiles/authorities/plain.yml": {
+      "sha256": "24f2a3f74af73b9ba5b33fe3f4f071205c39935140d982dcb2bd7730405003ed",
+      "bytes": 321
+    },
+    "profiles/authorities/si-brochure.yml": {
+      "sha256": "7a4b89ffb9592e2dceb46609be45d729411f573e9c65562f7a85e237632a763c",
+      "bytes": 471
+    },
+    "profiles/base.yml": {
+      "sha256": "23f2abf0c0379a8b7d3b0c816ccf6d071c70f80f97c766e22b145291f60b5511",
+      "bytes": 717
+    },
+    "profiles/languages/en.yml": {
+      "sha256": "6c1cbefe4728ff66417e715437187f066809ccfbde84ae0138165bc5f9bb23fc",
+      "bytes": 236
+    },
+    "profiles/languages/fr.yml": {
+      "sha256": "b2b48ebab23085ce5e6a28b37c56d7cc75a25946355b78a7bd43f383eca33791",
+      "bytes": 171
+    }
+  }
+}
