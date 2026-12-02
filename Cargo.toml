@@ -1,0 +1,20 @@
+[lib]
+path = "rust/src/lib.rs"
+
+[[test]]
+name = "seal"
+path = "rust/tests/seal.rs"
+
+[package]
+name = "rhoella-dictionaries"
+version = "0.1.0"
+edition = "2021"
+description = "rhoella-dictionaries — the sealed dictionaries data package for the rhoella fleet: the audited number-profile vocabulary as checksum-sealed YAML (the neutral structure root, the language profiles, the authority profiles; rhoella#30)"
+license = "BSD-2-Clause"
+repository = "https://github.com/rhoella/rhoella-dictionaries"
+homepage = "https://www.rhoella.org"
+exclude = [".github/**", "python/**", "tools/**", "*.gem", "*.gemspec", "Gemfile", "package.npm.json"]
+
+[dependencies]
+serde_json = "1"
+sha2 = "0.10"
