@@ -20,6 +20,10 @@ on:
 permissions:
   contents: write
   id-token: write
+  # the ceiling the called rubygems-release.yml needs: its release job
+  # opens the release PR (pull-requests: write) as well as tagging and
+  # publishing; without it the call fails at startup
+  pull-requests: write
 
 jobs:
   release:
