@@ -1,5 +1,12 @@
 # rhoella-dictionaries
 
+> **DEPRECATED.** Number formatting is [plurimath](https://github.com/plurimath/plurimath)'s
+> algorithm and the publication conventions this package carried (ISO 80000-1, ITU, SI
+> Brochure, ISO 2533 formats) are plurimath data now; rhoella keeps only the CLDR number
+> config (`Rhoella.number_format`, in the rhoella-cldr data). No consumer remains — the
+> rhoella number-profile renderer that read this package is deprecated as well. The package
+> stays published for existing locks and receives no further data.
+
 The sealed dictionaries data package for the [rhoella](https://www.rhoella.org)
 fleet — the audited number-profile vocabulary
 ([SPEC](https://github.com/rhoella/rhoella/blob/main/docs/number-profiles/SPEC.md))

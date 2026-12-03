@@ -1,7 +1,7 @@
 {
   "name": "rhoella-dictionaries",
-  "version": "0.1.0",
-  "description": "The sealed dictionaries data package for the rhoella fleet: the audited number-profile vocabulary as checksum-sealed YAML (rhoella#30)",
+  "version": "0.1.1",
+  "description": "DEPRECATED: the number-profile data this package carried lives in plurimath; rhoella keeps only the CLDR number config. The sealed dictionaries data package for the rhoella fleet: the audited number-profile vocabulary as checksum-sealed YAML",
   "license": "BSD-2-Clause",
   "repository": "rhoella/rhoella-dictionaries",
   "files": ["data", "README.md"],

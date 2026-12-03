@@ -4,8 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "rhoella-dictionaries"
-version = "0.1.0"
-description = "rhoella-dictionaries — the sealed dictionaries data package for the rhoella fleet: the audited number-profile vocabulary as checksum-sealed YAML (the neutral structure root, the language profiles, the authority profiles). Pure data, no dependencies — installed alongside rhoella when the number-profile interpreter is needed."
+version = "0.1.1"
+description = "DEPRECATED: the number-profile data this package carried lives in plurimath; rhoella keeps only the CLDR number config. rhoella-dictionaries — the sealed dictionaries data package for the rhoella fleet: the audited number-profile vocabulary as checksum-sealed YAML. Pure data, no dependencies; no consumer remains."
 license = {text = "BSD-2-Clause"}
 requires-python = ">=3.10"
 authors = [{name = "Metanorma"}]
